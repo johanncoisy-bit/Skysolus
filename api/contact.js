@@ -1,9 +1,10 @@
 // Réception du formulaire de devis et envoi par e-mail (fonction Vercel).
 //
 // Variables d'environnement à définir dans Vercel (Settings › Environment Variables) :
-//   SMTP_USER  adresse de la boîte qui envoie, ex. contact@skysolus.com   (obligatoire)
-//   SMTP_PASS  mot de passe de cette boîte                               (obligatoire)
-//   SMTP_HOST  serveur SMTP, ssl0.ovh.net par défaut (offre MX Plan OVH)
+//   SMTP_PASS  « mot de passe d'application » Google de contact.skysolus@gmail.com   (obligatoire)
+//              (compte Google › Sécurité › Validation en 2 étapes › Mots de passe des applications)
+//   SMTP_USER  boîte qui envoie ; contact.skysolus@gmail.com par défaut
+//   SMTP_HOST  serveur SMTP, smtp.gmail.com par défaut (ssl0.ovh.net pour une boîte OVH)
 //   SMTP_PORT  465 par défaut (SSL)
 //   MAIL_TO    destinataire(s) des demandes, séparés par des virgules ; contact.skysolus@gmail.com par défaut
 import nodemailer from 'nodemailer';
@@ -93,14 +94,15 @@ export default async function handler(req, res) {
   const { pieces, erreur } = lireFichiers(corps.fichiers);
   if (erreur) return res.status(400).json({ ok: false, error: erreur });
 
-  const { SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_USER || !SMTP_PASS) {
-    console.error('Formulaire de contact : SMTP_USER ou SMTP_PASS manquant dans les variables d’environnement.');
+  const SMTP_USER = process.env.SMTP_USER || 'contact.skysolus@gmail.com';
+  const { SMTP_PASS } = process.env;
+  if (!SMTP_PASS) {
+    console.error('Formulaire de contact : SMTP_PASS manquant dans les variables d’environnement.');
     return res.status(500).json({ ok: false, error: 'Le service d’envoi n’est pas configuré.' });
   }
   const port = Number(process.env.SMTP_PORT || 465);
   const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'ssl0.ovh.net',
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port,
     secure: port === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
