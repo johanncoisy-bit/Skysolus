@@ -1,10 +1,9 @@
 // Réception du formulaire de devis et envoi par e-mail (fonction Vercel).
 //
 // Variables d'environnement à définir dans Vercel (Settings › Environment Variables) :
-//   SMTP_PASS  « mot de passe d'application » Google de contact.skysolus@gmail.com   (obligatoire)
-//              (compte Google › Sécurité › Validation en 2 étapes › Mots de passe des applications)
-//   SMTP_USER  boîte qui envoie ; contact.skysolus@gmail.com par défaut
-//   SMTP_HOST  serveur SMTP, smtp.gmail.com par défaut (ssl0.ovh.net pour une boîte OVH)
+//   SMTP_PASS  mot de passe de la boîte contact@skysolus.com (cPanel o2switch › Comptes de messagerie)   (obligatoire)
+//   SMTP_USER  boîte qui envoie ; contact@skysolus.com par défaut
+//   SMTP_HOST  serveur SMTP, mail.skysolus.com par défaut (o2switch ; sodium.o2switch.net en cas d'erreur de certificat)
 //   SMTP_PORT  465 par défaut (SSL)
 //   MAIL_TO    destinataire(s) des demandes, séparés par des virgules ; contact.skysolus@gmail.com par défaut
 import nodemailer from 'nodemailer';
@@ -94,7 +93,7 @@ export default async function handler(req, res) {
   const { pieces, erreur } = lireFichiers(corps.fichiers);
   if (erreur) return res.status(400).json({ ok: false, error: erreur });
 
-  const SMTP_USER = process.env.SMTP_USER || 'contact.skysolus@gmail.com';
+  const SMTP_USER = process.env.SMTP_USER || 'contact@skysolus.com';
   const { SMTP_PASS } = process.env;
   if (!SMTP_PASS) {
     console.error('Formulaire de contact : SMTP_PASS manquant dans les variables d’environnement.');
@@ -102,7 +101,7 @@ export default async function handler(req, res) {
   }
   const port = Number(process.env.SMTP_PORT || 465);
   const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    host: process.env.SMTP_HOST || 'mail.skysolus.com',
     port,
     secure: port === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },

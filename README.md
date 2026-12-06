@@ -33,7 +33,7 @@ Déposer l’image dans `public/realisations/`, puis ajouter une entrée dans `r
 
 ## Formulaire de contact
 
-Fonction Vercel `api/contact.js` (envoi SMTP via Gmail, vers contact.skysolus@gmail.com). Pièces jointes : 5 fichiers, 3 Mo au total (les photos sont allégées dans le navigateur avant l’envoi). Variable Vercel obligatoire : `SMTP_PASS` (mot de passe d’application Google de la boîte, à créer dans Compte Google › Sécurité › Mots de passe des applications). Facultatives : `SMTP_USER`, `MAIL_TO`, `SMTP_HOST`, `SMTP_PORT`.
+Fonction Vercel `api/contact.js` (envoi SMTP via la boîte o2switch contact@skysolus.com, vers `MAIL_TO`). Pièces jointes : 5 fichiers, 3 Mo au total (les photos sont allégées dans le navigateur avant l’envoi). Variables Vercel (Production) : `SMTP_PASS` (obligatoire, mot de passe de la boîte, cPanel › Comptes de messagerie), `SMTP_USER`, `SMTP_HOST`, `SMTP_PORT`, `MAIL_TO` (contact.skysolus@gmail.com).
 
 ## Technique
 
